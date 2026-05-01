@@ -2,10 +2,10 @@
 using Microsoft.Extensions.Hosting;
 using TransientTest;
 
-var builder = Host.CreateApplicationBuilder();
+HostApplicationBuilder builder = Host.CreateApplicationBuilder();
 
 builder.Services.AddScoped<ISub, Sub>();
 builder.Services.AddTransient<IMain, Main>();
 
-var host = builder.Build();
+IHost host = builder.Build();
 host.Services.GetRequiredService<IMain>().Test();
